@@ -99,17 +99,6 @@
     ].join('');
   }
 
-  function escapeTraderXml(value) {
-    return value.replace(/[<>&]/g, char => char === '<' ? '&lt;' : char === '>' ? '&gt;' : '&amp;');
-  }
-
-  function buildTraderBody(elements) {
-    const request = `<root>${elements}</root>`;
-    return '<StarWebPrint xmlns="http://www.star-m.jp" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">'
-      + `<Request>${escapeTraderXml(request)}</Request>`
-      + '</StarWebPrint>';
-  }
-
   function firstByLocalName(xml, name) {
     return xml.getElementsByTagNameNS('*', name)[0] || xml.getElementsByTagName(name)[0] || null;
   }
@@ -141,14 +130,18 @@
     const endpoint = `https://${host}/StarWebPRNT/SendMessage`;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 90000);
+    const body = new URLSearchParams({
+      Request: `<root>${elements}</root>`,
+      CheckedBlock: 'true'
+    });
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         mode: 'cors',
         cache: 'no-store',
         credentials: 'omit',
-        headers: { 'Content-Type': 'text/xml; charset=UTF-8' },
-        body: buildTraderBody(elements),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+        body: body.toString(),
         signal: controller.signal
       });
       const text = await response.text();
