@@ -125,6 +125,19 @@
     debugRaw.textContent = result.innerText || raw || '(réponse vide)';
   }
 
+  function escapeTraderXml(value) {
+    return value.replace(/[<>&]/g, char =>
+      char === '<' ? '&lt;' : char === '>' ? '&gt;' : '&amp;'
+    );
+  }
+
+  function buildTraderBody(elements) {
+    const request = `<root>${elements}</root>`;
+    return '<StarWebPrint xmlns="http://www.star-m.jp" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">'
+      + `<Request>${escapeTraderXml(request)}</Request>`
+      + '</StarWebPrint>';
+  }
+
   async function sendWebPrnt(ip, elements) {
     const host = ip.replace(/^https?:\/\//i, '').replace(/\/$/, '');
     const endpoint = `https://${host}/StarWebPRNT/SendMessage`;
