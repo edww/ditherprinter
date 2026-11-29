@@ -130,18 +130,14 @@
     const endpoint = `https://${host}/StarWebPRNT/SendMessage`;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 90000);
-    const body = new URLSearchParams({
-      Request: `<root>${elements}</root>`,
-      CheckedBlock: 'true'
-    });
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         mode: 'cors',
         cache: 'no-store',
         credentials: 'omit',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-        body: body.toString(),
+        headers: { 'Content-Type': 'text/xml; charset=UTF-8' },
+        body: buildTraderBody(elements),
         signal: controller.signal
       });
       const text = await response.text();
