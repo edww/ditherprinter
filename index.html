@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="description" content="Transformez vos photos en noir et blanc pur pour impression thermique.">
-  <title>Dither Printer β3.5</title>
+  <title>Dither Printer β3.6</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20260721-1205">
+  <link rel="stylesheet" href="style.css?v=20261129-3.6">
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <div><p class="eyebrow">LABORATOIRE D’IMAGE THERMIQUE</p><h1>Dither Printer <span>β3.5</span></h1></div>
+      <div><p class="eyebrow">LABORATOIRE D’IMAGE THERMIQUE</p><h1>Dither Printer <span>β3.6</span></h1></div>
       <div class="top-actions"><button id="settingsBtn" class="icon-button" type="button" aria-label="Paramètres">⚙</button><button id="resetBtn" class="icon-button" type="button" aria-label="Réinitialiser">↺</button></div>
     </header>
     <section class="source-grid" aria-label="Choisir une source">
@@ -58,7 +58,7 @@
       <div class="printer-actions"><button id="testPrinterBtn" class="test-action square-test" type="button" aria-label="Tester l’imprimante" title="Tester l’imprimante">⌁</button><button id="printBtn" class="print-action" type="button" disabled>Imprimer l’image</button></div>
       <dl id="printerDebug" class="printer-debug" hidden><div><dt>HTTP</dt><dd id="debugHttp">—</dd></div><div><dt>Success</dt><dd id="debugSuccess">—</dd></div><div><dt>Code</dt><dd id="debugCode">—</dd></div><div><dt>Status</dt><dd id="debugStatus">—</dd></div><div class="debug-raw"><dt>Réponse</dt><dd id="debugRaw">—</dd></div></dl>
     </section>
-    <section class="action-bar"><button id="invertBtn" class="secondary-action" type="button">Inverser</button><button id="downloadBtn" class="primary-action" type="button" disabled>Exporter PNG</button></section>
+    <section class="action-bar"><button id="invertBtn" class="secondary-action" type="button">Inverser</button><button id="saveOriginalBtn" class="save-original-action" type="button" hidden>Enregistrer l’original</button><button id="downloadBtn" class="primary-action" type="button" disabled>Exporter PNG</button></section>
     <p class="footer-note">100 % noir · 100 % blanc · aucun gris</p>
   </main>
   <dialog id="settingsDialog" class="settings-dialog">
@@ -66,10 +66,10 @@
     <label class="settings-field"><span>Langue</span><select id="languageSelect"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></label>
     <label class="check-row"><input id="showPrinterToggle" type="checkbox" checked><span>Afficher toute la partie impression</span></label>
     <label class="check-row"><input id="showTestToggle" type="checkbox" checked><span>Afficher le bouton de test</span></label>
-    <div class="about-copy"><strong>Dither Printer</strong><p>β3.5 : correction transport WebPRNT Banknote, Woodcut, Stipple, Fingerprint et Topographic.</p></div>
+    <div class="about-copy"><strong>Dither Printer</strong><p>β3.6 : sauvegarde de la photo originale, Woodcut, Stipple, Fingerprint et Topographic.</p></div>
   </dialog>
   <script src="binary-canvas.js?v=20261129-1745"></script>
-  <script src="app-v3.js?v=20261129-1745"></script>
+  <script src="app-v3.js?v=20261129-3.6"></script>
   <script src="printer.js?v=20261129-3.5"></script>
 </body>
 </html>
