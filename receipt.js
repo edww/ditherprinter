@@ -53,9 +53,9 @@
       const lw=state.logo.width*ratio,lh=state.logo.height*ratio;
       ctx.drawImage(state.logo,(w-lw)/2,y,lw,lh); y+=lh+14;
     }
-    y=addText($('#businessName').value,y,size+5,'center',true);
-    for(const line of $('#businessInfo').value.split('\n').filter(Boolean)) y=addText(line,y,size*.72,'center');
-    if($('#headerText').value.trim()){y+=5;for(const line of $('#headerText').value.split('\n'))y=addText(line,y,size*.76,'center');}
+    y=addText($('#businessName').value,y,size+5,state.align,true);
+    for(const line of $('#businessInfo').value.split('\n').filter(Boolean)) y=addText(line,y,size*.72,state.align);
+    if($('#headerText').value.trim()){y+=5;for(const line of $('#headerText').value.split('\n'))y=addText(line,y,size*.76,state.align);}
     y=separator(y+7);
     y=addText('TICKET DE CAISSE',y,size*.7,'left',true);
     y=addText(new Intl.DateTimeFormat('fr-FR',{dateStyle:'short',timeStyle:'short'}).format(new Date()),y,size*.66,'left');
@@ -94,7 +94,7 @@
     for(const item of state.items){const qty=Math.max(0,Number(item.qty)||0),price=Math.max(0,Number(item.price)||0);ctx.font='400 '+size*.72+'px '+font();ctx.textAlign='left';ctx.fillText((qty>1?qty+' × ':'')+String(item.name||'').slice(0,32),m,y);ctx.textAlign='right';ctx.fillText(money(qty*price),w-m,y);y+=size*1.2;}
     y=separator(y+4);ctx.font=(($('#boldText').checked?'700 ':'400 '))+size*.85+'px '+font();ctx.textAlign='left';ctx.fillText('TOTAL TTC',m,y);ctx.textAlign='right';ctx.fillText(money(total()),w-m,y);y+=size*1.45;
     y=addText('Paiement : '+$('#payment').value,y,size*.68,'left');y=separator(y+7);
-    for(const line of $('#footerText').value.split('\n'))y=addText(line,y,size*.72,'center');return y+18;
+    for(const line of $('#footerText').value.split('\n'))y=addText(line,y,size*.72,state.align);return y+18;
   }
   function render(){const w=paperWidth();ctx.canvas.width=w;ctx.canvas.height=1800;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,1800);const h=drawContent();const image=ctx.getImageData(0,0,w,Math.ceil(h));for(let i=0;i<image.data.length;i+=4){const v=(image.data[i]*.299+image.data[i+1]*.587+image.data[i+2]*.114)<170?0:255;image.data[i]=image.data[i+1]=image.data[i+2]=v;image.data[i+3]=255;}ctx.canvas.height=image.height;ctx.putImageData(image,0,0);$('#dimensions').textContent=w+' × '+image.height+' px';}
   function renderItems(){
