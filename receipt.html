@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Receipt Studio — Dither Printer</title>
+  <link rel="stylesheet" href="receipt.css?v=0.1">
+</head>
+<body>
+  <main class="receipt-app">
+    <header class="topbar">
+      <div><p class="eyebrow">DITHER PRINTER / MODULE BÊTA</p><h1>Receipt <span>Studio α0.1</span></h1></div>
+      <a class="back-link" href="./">← Photo</a>
+    </header>
+
+    <div class="workspace">
+      <section class="editor">
+        <section class="panel">
+          <div class="section-title"><h2>Identité du ticket</h2><span>01</span></div>
+          <label class="field">Logo
+            <input id="logoInput" type="file" accept="image/*">
+          </label>
+          <button id="removeLogo" class="quiet-button" type="button" hidden>Retirer le logo</button>
+          <label class="field">Nom de l'établissement<input id="businessName" value="CAFÉ EXEMPLE" maxlength="60"></label>
+          <label class="field">Adresse et coordonnées<textarea id="businessInfo" rows="3">12 rue de la République&#10;75000 Paris&#10;01 23 45 67 89</textarea></label>
+          <label class="field">Texte d'en-tête<textarea id="headerText" rows="2" placeholder="Bienvenue, merci de votre visite…"></textarea></label>
+        </section>
+
+        <section class="panel">
+          <div class="section-title"><h2>Typographie</h2><span>02</span></div>
+          <label class="field">Police
+            <select id="fontFamily">
+              <option value="Arial, Helvetica, sans-serif">Arial</option>
+              <option value="Georgia, serif">Georgia</option>
+              <option value="'Courier New', monospace">Courier New</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+              <option value="system-ui, sans-serif">Système</option>
+              <option value="custom-font, sans-serif">Police importée</option>
+            </select>
+          </label>
+          <label class="field">Importer une police (.ttf / .otf / .woff2)<input id="fontInput" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></label>
+          <div class="two-fields">
+            <label class="field">Taille de base <output id="fontSizeValue">22 px</output><input id="fontSize" type="range" min="14" max="32" value="22"></label>
+            <label class="field">Largeur papier<select id="paperWidth"><option value="576">80 mm</option><option value="384">58 mm</option></select></label>
+          </div>
+          <div class="field">Alignement
+            <div class="segmented">
+              <button type="button" data-align="left" class="active">Gauche</button>
+              <button type="button" data-align="center">Centre</button>
+              <button type="button" data-align="right">Droite</button>
+            </div>
+          </div>
+          <label class="check"><input id="boldText" type="checkbox" checked> Gras pour le nom et les totaux</label>
+        </section>
+
+        <section class="panel">
+          <div class="section-title"><h2>Articles</h2><span>03</span></div>
+          <div id="itemsEditor" class="items-editor"></div>
+          <button id="addItem" class="outline-button" type="button">＋ Ajouter un article</button>
+          <div class="totals-settings">
+            <label class="field">Mention de paiement<input id="payment" value="CB SANS CONTACT"></label>
+            <label class="field">Texte de pied de ticket<textarea id="footerText" rows="3">Merci de votre visite !&#10;À bientôt.</textarea></label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title"><h2>Imprimante</h2><span>04</span></div>
+          <label class="field">Adresse IP de la Star mC-Print3
+            <input id="printerIp" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="192.168.1.86">
+          </label>
+          <p class="help">Cette adresse est partagée avec Dither Printer et enregistrée sur cet appareil.</p>
+          <div class="printer-actions">
+            <button id="testPrinter" class="outline-button" type="button">Test connexion</button>
+            <button id="printReceipt" class="dark-button" type="button">Imprimer le ticket</button>
+          </div>
+          <p id="printerStatus" class="status" role="status">Adresse non configurée</p>
+        </section>
+      </section>
+
+      <aside class="preview-column">
+        <div class="preview-heading"><div><p class="eyebrow">APERÇU EN DIRECT</p><h2>Ticket</h2></div><span id="dimensions">576 px</span></div>
+        <div class="paper-frame"><canvas id="receiptCanvas" width="576" height="1000"></canvas></div>
+        <div class="preview-actions">
+          <button id="downloadPng" class="outline-button" type="button">Exporter PNG</button>
+          <button id="resetReceipt" class="quiet-button" type="button">Réinitialiser</button>
+        </div>
+        <p class="help">L'aperçu utilise la largeur réelle en points d'impression. Le rendu final est converti en noir et blanc avant envoi.</p>
+      </aside>
+    </div>
+    <footer><a href="./">Dither Printer</a> · Receipt Studio alpha 0.1</footer>
+  </main>
+  <script src="receipt.js?v=0.1"></script>
+</body>
+</html>
